@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1400" width="1500" height="1400">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; fill: #1e293b; }
+    .title { font-size: 28px; font-weight: 700; }
+    .sub { font-size: 15px; fill: #475569; }
+    .hint { font-size: 13px; fill: #64748b; }
+    .uno { fill: #0f766e; stroke: #115e59; stroke-width: 2; }
+    .unoT { font-size: 19px; font-weight: 700; fill: #ffffff; }
+    .unoPin { font-size: 14px; font-weight: 700; fill: #ffffff; }
+    .box { fill: #ffffff; stroke: #334155; stroke-width: 1.6; }
+    .tgt { fill: #ecfeff; stroke: #0f766e; stroke-width: 1.6; }
+    .boxT { font-size: 14px; font-weight: 700; }
+    .pin { font-size: 13px; }
+    .val { font-size: 13px; font-weight: 700; fill: #92400e; }
+    .wl { font-size: 12px; font-weight: 700; }
+    .w { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .k { fill: none; stroke: #1e293b; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .res { fill: #fde68a; stroke: #92400e; stroke-width: 2; }
+    .sec { font-size: 17px; font-weight: 700; fill: #0f766e; }
+    .card { fill: #f1f5f9; stroke: #cbd5e1; }
+    .cardT { font-size: 15px; font-weight: 700; }
+    .cardP { font-size: 13px; fill: #334155; }
+  </style>
+  <defs>
+    <!-- ground symbol, origin at top of symbol -->
+    <g id="gnd">
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#1e293b" stroke-width="2.5"/>
+      <line x1="-8" y1="6" x2="8" y2="6" stroke="#1e293b" stroke-width="2.5"/>
+      <line x1="-3" y1="12" x2="3" y2="12" stroke="#1e293b" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <rect width="1500" height="1400" fill="#f8fafc"/>
+
+  <text class="title" x="40" y="50">총 컨트롤러 배선도 (GunFinal5.ino 기준)</text>
+  <text class="sub" x="40" y="80">방아쇠 D2 · IR 송신 D3 · RGB 탄약 D4/D6/D5 · 진동 D9 · 표적과 시리얼 D10/D11</text>
+  <text class="hint" x="40" y="104">⏚ 표시는 모두 Uno GND(공통). 저항값·다이오드는 기존 브레드보드 배치도 기준 (코드만으로는 알 수 없는 값).</text>
+
+  <!-- Arduino UNO (Gun) -->
+  <rect class="uno" x="40" y="130" width="260" height="1160" rx="12"/>
+  <text class="unoT" x="130" y="470" text-anchor="middle">Arduino UNO</text>
+  <text class="unoT" x="130" y="496" text-anchor="middle">(총)</text>
+  <g class="unoPin" text-anchor="end">
+    <text x="290" y="205">D2</text>
+    <text x="290" y="295">D4</text>
+    <text x="290" y="335">D6</text>
+    <text x="290" y="375">D5</text>
+    <text x="290" y="645">D3</text>
+    <text x="290" y="935">D9</text>
+    <text x="290" y="1095">D10</text>
+    <text x="290" y="1135">D11</text>
+    <text x="290" y="1175">GND</text>
+    <text x="290" y="1235">5V</text>
+    <text x="290" y="1265">3.3V</text>
+  </g>
+
+  <!-- ===== A. Trigger ===== -->
+  <text class="sec" x="330" y="160">A. 방아쇠</text>
+  <line class="w" x1="300" y1="200" x2="592" y2="200" stroke="#2563eb"/>
+  <text class="wl" x="450" y="192" text-anchor="middle" fill="#1d4ed8">INPUT_PULLUP · FALLING 인터럽트</text>
+  <circle cx="596" cy="200" r="4" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="664" cy="200" r="4" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <line class="k" x1="600" y1="198" x2="658" y2="180"/>
+  <text class="boxT" x="630" y="168" text-anchor="middle">방아쇠 스위치</text>
+  <polyline class="k" points="668,200 760,200 760,222"/>
+  <use href="#gnd" x="760" y="222"/>
+
+  <!-- ===== B. RGB ammo ===== -->
+  <text class="sec" x="330" y="258">B. RGB 탄약 표시</text>
+  <line class="w" x1="300" y1="290" x2="555" y2="290" stroke="#dc2626"/>
+  <line class="w" x1="300" y1="330" x2="555" y2="330" stroke="#16a34a"/>
+  <line class="w" x1="300" y1="370" x2="555" y2="370" stroke="#2563eb"/>
+  <text class="wl" x="420" y="284" text-anchor="middle" fill="#b91c1c">RED = 4</text>
+  <text class="wl" x="420" y="324" text-anchor="middle" fill="#15803d">GREEN = 6</text>
+  <text class="wl" x="420" y="364" text-anchor="middle" fill="#1d4ed8">BLUE = 5</text>
+  <rect class="res" x="555" y="282" width="50" height="16" rx="3"/>
+  <rect class="res" x="555" y="322" width="50" height="16" rx="3"/>
+  <rect class="res" x="555" y="362" width="50" height="16" rx="3"/>
+  <text class="val" x="580" y="277" text-anchor="middle">220Ω</text>
+  <text class="val" x="580" y="317" text-anchor="middle">220Ω</text>
+  <text class="val" x="580" y="357" text-anchor="middle">220Ω</text>
+  <line class="w" x1="605" y1="290" x2="760" y2="290" stroke="#dc2626"/>
+  <line class="w" x1="605" y1="330" x2="760" y2="330" stroke="#16a34a"/>
+  <line class="w" x1="605" y1="370" x2="760" y2="370" stroke="#2563eb"/>
+  <rect class="box" x="760" y="268" width="140" height="124" rx="8"/>
+  <text class="boxT" x="830" y="262" text-anchor="middle">RGB LED 모듈 (공통 −)</text>
+  <g class="pin">
+    <text x="772" y="295">R</text>
+    <text x="772" y="335">G</text>
+    <text x="772" y="375">B</text>
+    <text x="888" y="335" text-anchor="end">−</text>
+  </g>
+  <polyline class="k" points="900,330 960,330 960,352"/>
+  <use href="#gnd" x="960" y="352"/>
+
+  <!-- ===== C. IR transmitter ===== -->
+  <text class="sec" x="330" y="470">C. IR 송신 (총알)</text>
+  <!-- 5V -> 220 -> LED -> Q1 C -->
+  <line x1="845" y1="470" x2="869" y2="470" stroke="#dc2626" stroke-width="3"/>
+  <text class="wl" x="857" y="462" text-anchor="middle" fill="#dc2626">5V</text>
+  <line class="k" x1="857" y1="470" x2="857" y2="496"/>
+  <rect class="res" x="849" y="496" width="16" height="44" rx="3"/>
+  <text class="val" x="875" y="523">220Ω</text>
+  <line class="k" x1="857" y1="540" x2="857" y2="560"/>
+  <polygon points="845,560 869,560 857,580" fill="#6366f1" stroke="#1e293b" stroke-width="2"/>
+  <line class="k" x1="843" y1="580" x2="871" y2="580"/>
+  <path class="k" d="M874 562 L892 552 M886 551 L892 552 L889 558"/>
+  <path class="k" d="M874 574 L892 564 M886 563 L892 564 L889 570"/>
+  <text class="pin" x="900" y="566">IR LED</text>
+  <text class="pin" x="900" y="584" fill="#64748b">위 = 긴 다리(+)</text>
+  <line class="k" x1="857" y1="580" x2="857" y2="618"/>
+  <!-- D3 -> 1k -> base -->
+  <line class="w" x1="300" y1="640" x2="555" y2="640" stroke="#7c3aed"/>
+  <text class="wl" x="420" y="633" text-anchor="middle" fill="#6d28d9">IRremote 2.x 송신 핀 (Uno는 D3 고정)</text>
+  <rect class="res" x="555" y="632" width="50" height="16" rx="3"/>
+  <text class="val" x="580" y="627" text-anchor="middle">1kΩ</text>
+  <line class="w" x1="605" y1="640" x2="835" y2="640" stroke="#7c3aed"/>
+  <!-- Q1 NPN -->
+  <circle cx="845" cy="640" r="27" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <line x1="835" y1="625" x2="835" y2="655" stroke="#1e293b" stroke-width="3.5"/>
+  <polyline class="k" points="835,633 857,618"/>
+  <polyline class="k" points="835,647 857,662 857,690"/>
+  <polygon points="857,662 845,660 851,652" fill="#1e293b"/>
+  <text class="boxT" x="885" y="645">Q1 (NPN)</text>
+  <text class="pin" x="885" y="663" fill="#64748b">C 위 · B 왼쪽 · E 아래</text>
+  <use href="#gnd" x="857" y="690"/>
+
+  <!-- ===== D. Vibration ===== -->
+  <text class="sec" x="330" y="760">D. 진동 모터</text>
+  <line x1="845" y1="770" x2="869" y2="770" stroke="#c2410c" stroke-width="3"/>
+  <text class="wl" x="857" y="762" text-anchor="middle" fill="#c2410c">3.3V</text>
+  <line class="k" x1="857" y1="770" x2="857" y2="800"/>
+  <circle cx="857" cy="822" r="22" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+  <text class="boxT" x="857" y="827" text-anchor="middle">M</text>
+  <text class="pin" x="800" y="812" text-anchor="end">코인 진동 모터</text>
+  <text class="pin" x="800" y="830" text-anchor="end" fill="#64748b">빨강 위 · 검정 아래</text>
+  <line class="k" x1="857" y1="844" x2="857" y2="908"/>
+  <!-- flyback diode -->
+  <polyline class="k" points="857,790 945,790 945,805"/>
+  <line class="k" x1="933" y1="805" x2="957" y2="805"/>
+  <polygon points="933,827 957,827 945,805" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+  <polyline class="k" points="945,827 945,870 857,870"/>
+  <text class="boxT" x="967" y="814">1N4148</text>
+  <text class="pin" x="967" y="832" fill="#64748b">띠(캐소드)가 3.3V 쪽</text>
+  <!-- D9 -> 470 -> base, 10k pulldown -->
+  <line class="w" x1="300" y1="930" x2="555" y2="930" stroke="#ea580c"/>
+  <text class="wl" x="420" y="923" text-anchor="middle" fill="#c2410c">MOTOR = 9 · HIGH 300ms</text>
+  <rect class="res" x="555" y="922" width="50" height="16" rx="3"/>
+  <text class="val" x="580" y="917" text-anchor="middle">470Ω</text>
+  <line class="w" x1="605" y1="930" x2="835" y2="930" stroke="#ea580c"/>
+  <line class="k" x1="760" y1="930" x2="760" y2="950"/>
+  <rect class="res" x="752" y="950" width="16" height="44" rx="3"/>
+  <text class="val" x="712" y="977">10kΩ</text>
+  <line class="k" x1="760" y1="994" x2="760" y2="1010"/>
+  <use href="#gnd" x="760" y="1010"/>
+  <!-- Q2 NPN -->
+  <circle cx="845" cy="930" r="27" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <line x1="835" y1="915" x2="835" y2="945" stroke="#1e293b" stroke-width="3.5"/>
+  <polyline class="k" points="835,923 857,908"/>
+  <polyline class="k" points="835,937 857,952 857,990"/>
+  <polygon points="857,952 845,950 851,942" fill="#1e293b"/>
+  <text class="boxT" x="885" y="935">Q2 (NPN)</text>
+  <text class="pin" x="885" y="953" fill="#64748b">C 위 · B 왼쪽 · E 아래</text>
+  <use href="#gnd" x="857" y="990"/>
+
+  <!-- ===== E. Link to target ===== -->
+  <text class="sec" x="330" y="1050">E. 표적 보드와 연결</text>
+  <line class="w" x1="300" y1="1090" x2="760" y2="1090" stroke="#d97706"/>
+  <line class="w" x1="300" y1="1130" x2="760" y2="1130" stroke="#e11d48"/>
+  <line class="w" x1="300" y1="1170" x2="760" y2="1170" stroke="#334155"/>
+  <text class="wl" x="530" y="1083" text-anchor="middle" fill="#b45309">← '@' 시작 · '!' 명중 · '$' 끝  (SoftwareSerial RX)</text>
+  <text class="wl" x="530" y="1123" text-anchor="middle" fill="#be123c">'n' 탄약 소진 →  (SoftwareSerial TX)</text>
+  <text class="wl" x="530" y="1163" text-anchor="middle" fill="#334155">공통 GND (꼭 연결)</text>
+  <rect class="tgt" x="760" y="1066" width="200" height="128" rx="8"/>
+  <text class="boxT" x="860" y="1060" text-anchor="middle">표적 Arduino UNO</text>
+  <g class="pin">
+    <text x="772" y="1095">D1 TX</text>
+    <text x="772" y="1135">D0 RX</text>
+    <text x="772" y="1175">GND</text>
+  </g>
+
+  <!-- Uno power pins -->
+  <line class="w" x1="300" y1="1230" x2="380" y2="1230" stroke="#dc2626"/>
+  <text class="pin" x="390" y="1235">5V → C의 220Ω 위쪽</text>
+  <line class="w" x1="300" y1="1260" x2="380" y2="1260" stroke="#c2410c"/>
+  <text class="pin" x="390" y="1265">3.3V → D의 모터 +, 1N4148 캐소드</text>
+
+  <!-- junction dots -->
+  <g fill="#1e293b">
+    <circle cx="300" cy="200" r="4"/><circle cx="300" cy="290" r="4"/><circle cx="300" cy="330" r="4"/>
+    <circle cx="300" cy="370" r="4"/><circle cx="300" cy="640" r="4"/><circle cx="300" cy="930" r="4"/>
+    <circle cx="300" cy="1090" r="4"/><circle cx="300" cy="1130" r="4"/><circle cx="300" cy="1170" r="4"/>
+    <circle cx="300" cy="1230" r="4"/><circle cx="300" cy="1260" r="4"/>
+    <circle cx="857" cy="790" r="5"/><circle cx="857" cy="870" r="5"/><circle cx="760" cy="930" r="5"/>
+  </g>
+
+  <!-- ===== Notes ===== -->
+  <rect class="card" x="1100" y="140" width="370" height="1120" rx="10"/>
+  <text class="cardT" x="1120" y="172">A. 방아쇠</text>
+  <text class="cardP" x="1120" y="198">평소 내부 풀업으로 HIGH, 누르면 GND와</text>
+  <text class="cardP" x="1120" y="220">붙어서 LOW. 떨어지는 순간(FALLING)</text>
+  <text class="cardP" x="1120" y="242">인터럽트가 깃발만 세우고, loop()에서</text>
+  <text class="cardP" x="1120" y="264">20ms 뒤 다시 읽어 채터링을 걸러냄.</text>
+  <text class="cardP" x="1120" y="286">사격 간격 0.5초 (장전 직후 첫 발은 바로).</text>
+
+  <text class="cardT" x="1120" y="332">B. 탄약 색</text>
+  <text class="cardP" x="1120" y="358">10발 흰색(R+G+B) · 7~9 초록</text>
+  <text class="cardP" x="1120" y="380">4~6 파랑 · 1~3 빨강 · 0 꺼짐</text>
+  <text class="cardP" x="1120" y="402">공통 − 모듈이라 HIGH = 켜짐.</text>
+
+  <text class="cardT" x="1120" y="500">C. IR 송신</text>
+  <text class="cardP" x="1120" y="526">irsend.sendNEC(0x20DF10EF, 32)</text>
+  <text class="cardP" x="1120" y="548">= 38kHz NEC 신호 한 발.</text>
+  <text class="cardP" x="1120" y="570">D3는 1kΩ로 Q1만 켜고, LED 전류는</text>
+  <text class="cardP" x="1120" y="592">5V → 220Ω → LED → Q1로 흘러요.</text>
+  <text class="cardP" x="1120" y="614">(Uno 핀 하나로 직접 켜는 것보다 밝음)</text>
+  <text class="cardP" x="1120" y="636">LED 머리는 총구 쪽으로.</text>
+
+  <text class="cardT" x="1120" y="790">D. 진동</text>
+  <text class="cardP" x="1120" y="816">표적이 '!'를 보내면 D9 HIGH 300ms</text>
+  <text class="cardP" x="1120" y="838">→ Q2 켜짐 → 모터 진동.</text>
+  <text class="cardP" x="1120" y="860">1N4148: 모터가 꺼질 때 생기는</text>
+  <text class="cardP" x="1120" y="882">역전압을 흡수해 Q2를 보호.</text>
+  <text class="cardP" x="1120" y="904">10kΩ: D9가 떠 있을 때 Q2를 확실히 끔.</text>
+
+  <text class="cardT" x="1120" y="1080">E. 표적 통신</text>
+  <text class="cardP" x="1120" y="1106">SoftwareSerial target(10, 11), 9600bps.</text>
+  <text class="cardP" x="1120" y="1128">총의 D0/D1은 USB용으로 비워 둠.</text>
+  <text class="cardP" x="1120" y="1150">TX는 상대 RX로 엇갈려 연결.</text>
+  <text class="cardP" x="1120" y="1172">마지막 발을 쏘면 0.3초 뒤 'n' 전송</text>
+  <text class="cardP" x="1120" y="1194">(표적이 마지막 발을 먼저 판정하도록).</text>
+  <text class="cardP" x="1120" y="1216">'@' 오기 전에는 탄약 0 → 사격 잠금.</text>
+
+  <text class="hint" x="40" y="1340">브레드보드 위 실제 꽂는 위치(행·열)는 docs/reference/gun_breadboard_old.webp 참고. 단, 그 그림에는 D10·D11·GND 표적 통신선이 빠져 있음.</text>
+</svg>
