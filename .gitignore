@@ -1,0 +1,24 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+
+# Build output
+build/
+bin/
+obj/
+dist/
+
+# Logs / temp
+*.log
+*.tmp
+
+# Secrets
+.env
+.env.*
+.claude/settings.local.json
